@@ -1,0 +1,65 @@
+<div id="layoutSidenav_content">
+    <main>
+        <div class="container-fluid px-4">
+            <h2 class="mt-4"> <?php echo $titulo; ?></h2>
+            <div class="card mb-4">
+            </div>
+
+            <div>
+                <p>
+                    <a href="<?php echo base_url(); ?>/unidades" class="btn btn-warning"> Unidades </a>
+
+                </p>
+            </div>
+
+                    <table id="datatablesSimple">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Nombre Corto</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach($datos as $dato) {?>
+                                <tr>
+                                    <td> <?php echo $dato['id']; ?> </td>
+                                    <td> <?php echo $dato['nombre']; ?></td>
+                                    <td> <?php echo $dato['nombre_corto']; ?></td>
+                                    <td> 
+                                        <a href="#"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modal-confirma"
+                                            data-href="<?= base_url('/unidades/reingresar/'.$dato['id']) ?>"
+                                            title="Reingresar Registro"
+                                            class="btn btn-danger btn-sm btn-reingresar">
+                                            <i class="fas fa-arrow-alt-circle-up"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+
+                            <?php } ?>
+                        </tbody>
+                    </table>
+        </div>
+    </main>
+
+    <div class="modal fade" id="modal-confirma" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">REINGRESAR REGISTRO</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <p>¿Estás seguro de reingresar el registro?</p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ahí nomás</button>
+            <a href="#" id="btn-confirmar" class="btn btn-danger btn-ok"> Sí</a>
+        </div>
+
+        </div>
+    </div>
+    </div>
